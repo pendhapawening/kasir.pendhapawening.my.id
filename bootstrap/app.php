@@ -1,5 +1,10 @@
 <?php
 
+// DEBUG: Paksa tampilkan error untuk diagnosa 500 Server Error
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
 /*
 |--------------------------------------------------------------------------
 | Create The Application

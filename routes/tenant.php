@@ -39,7 +39,7 @@ Route::middleware([
 ])
     ->group(function () {
         Route::get('/', function () {
-            return redirect()->to('/member');
+            return redirect()->to('/member/login');
         });
         Route::get('/member/purchasing-report/generate', PurchasingReportController::class)
             ->name('purchasing-report.generate');

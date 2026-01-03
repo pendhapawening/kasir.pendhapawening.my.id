@@ -54,3 +54,24 @@ if (! function_exists('price_format')) {
         );
     }
 }
+
+if (! function_exists('__ui')) {
+    function __ui(string $key, array $replace = [], ?string $locale = null): string
+    {
+        return trans("ui.{$key}", $replace, $locale);
+    }
+}
+
+if (! function_exists('__action')) {
+    function __action(string $key, array $replace = [], ?string $locale = null): string
+    {
+        return trans("actions.{$key}", $replace, $locale);
+    }
+}
+
+if (! function_exists('__msg')) {
+    function __msg(string $key, array $replace = [], ?string $locale = null): string
+    {
+        return trans("messages.{$key}", $replace, $locale);
+    }
+}

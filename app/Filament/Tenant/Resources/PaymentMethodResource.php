@@ -22,6 +22,8 @@ class PaymentMethodResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-credit-card';
 
+    public static ?string $label = 'Metode Pembayaran';
+
     public static function form(Form $form): Form
     {
         return $form

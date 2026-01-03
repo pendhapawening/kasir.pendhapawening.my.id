@@ -3,13 +3,22 @@
   use App\Features\{PaymentShortcutButton, SellingTax, Discount};
 
 @endphp
+
+<style>
+  .fi-sidebar-open .cashier-grid {
+    grid-template-columns: 2fr 1fr;
+  }
+  .fi-sidebar-closed .cashier-grid {
+    grid-template-columns: 3fr 1fr;
+  }
+</style>
 <div class="">
-  <div class="grid grid-cols-3 gap-x-4">
-    <div class="col-span-2">
+  <div class="cashier-grid grid grid-cols-1 lg:grid-cols-3 gap-x-4">
+    <div class="col-span-1 lg:col-span-2">
       {{ $this->table }}
     </div>
-    <div class="fixed right-0 h-screen w-1/3 overflow-y-scroll pb-10">
-      <div class="mt-4 h-screen space-y-2 px-4">
+    <div class="overflow-y-scroll pb-10 lg:pb-0">
+      <div class="mt-4 space-y-2 px-4">
         <div class="flex items-center justify-between" x-data="fullscreen">
           <p class="text-xl font-semibold">{{ __('Orders details') }}</p>
           <div class="flex items-center">

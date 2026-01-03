@@ -29,17 +29,17 @@ class UserResource extends Resource
         return $form
             ->schema([
                 TextInput::make('name')
-                    ->label('Name')
+                    ->label(__('Name'))
                     ->required(),
                 TextInput::make('email')
-                    ->label('Email')
+                    ->label(__('Email'))
                     ->unique(ignoreRecord: true)
                     ->email()
                     ->required(),
                 TextInput::make('profile.phone')
-                    ->label('Phone'),
+                    ->label(__('Phone')),
                 TextInput::make('profile.address')
-                    ->label('Address'),
+                    ->label(__('Address')),
                 TextInput::make('password')
                     ->password()
                     ->revealable(filament()->arePasswordsRevealable())
@@ -50,9 +50,9 @@ class UserResource extends Resource
                 TextInput::make('password_confirmation')
                     ->password()
                     ->revealable(filament()->arePasswordsRevealable())
-                    ->label('Confirm New Password'),
+                    ->label(__('Confirm New Password')),
                 Select::make('roles')
-                    ->label('Roles')
+                    ->label(__('Roles'))
                     ->default(1)
                     ->visible(hasFeatureAndPermission(Role::class))
                     ->relationship('roles', 'name'),
@@ -68,18 +68,21 @@ class UserResource extends Resource
             ->defaultSort('created_at', 'desc')
             ->columns([
                 TextColumn::make('name')
-                    ->searchable(),
+                    ->searchable()
+                    ->label(__('Name')),
                 TextColumn::make('email')
-                    ->searchable(),
+                    ->searchable()
+                    ->label(__('Email')),
                 TextColumn::make('profile.phone')
                     ->searchable()
-                    ->label('Phone'),
+                    ->label(__('Phone')),
                 TextColumn::make('profile.address')
-                    ->label('Address'),
+                    ->label(__('Address')),
                 TextColumn::make('roles.0.name')
                     ->visible(hasFeatureAndPermission(Role::class))
-                    ->label('Role'),
-                BooleanColumn::make('is_owner'),
+                    ->label(__('Role')),
+                BooleanColumn::make('is_owner')
+                    ->label(__('Owner')),
             ])
             ->filters([
                 Tables\Filters\TrashedFilter::make(),

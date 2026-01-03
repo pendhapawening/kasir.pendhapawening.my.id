@@ -22,6 +22,8 @@ class MemberResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-user-group';
 
+    public static ?string $label = 'Anggota';
+
     public static function form(Form $form): Form
     {
         return $form

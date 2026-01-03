@@ -3,7 +3,7 @@
 namespace App\Http;
 
 use App\Http\Middleware\DisableDebugbar;
-use App\Http\Middleware\LocalizationMiddleware;
+use App\Http\Middleware\SetLocaleFromSetting;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 use Stancl\Tenancy\Features\UniversalRoutes;
 
@@ -41,14 +41,14 @@ class Kernel extends HttpKernel
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
-            LocalizationMiddleware::class,
+            SetLocaleFromSetting::class,
         ],
 
         'api' => [
             \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
             'throttle:api',
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
-            LocalizationMiddleware::class,
+            SetLocaleFromSetting::class,
         ],
         'universal' => [
             // UniversalRoutes::class,
